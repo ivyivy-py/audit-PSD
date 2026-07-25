@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { OverviewHomeView } from './components/OverviewHomeView';
-import { MockScreenFreshMart } from './components/MockScreenFreshMart';
 import { MockScreenHDBCalculator } from './components/MockScreenHDBCalculator';
 import { MockScreenMySGHousing } from './components/MockScreenMySGHousing';
 import { TeardownDetailPanel } from './components/TeardownDetailPanel';
@@ -9,7 +8,6 @@ import { PSD28MatrixView } from './components/PSD28MatrixView';
 import { ComparativeScorecardView } from './components/ComparativeScorecardView';
 import { PresenterToolbar } from './components/PresenterToolbar';
 
-import { freshmartSurface } from './data/freshmartSurface';
 import { hdbCalculatorSurface } from './data/hdbCalculatorSurface';
 import { mySgHousingSurface } from './data/mySgHousingSurface';
 import { AuditPoint } from './types';
@@ -17,7 +15,7 @@ import { AuditPoint } from './types';
 export default function App() {
   const [currentTab, setCurrentTab] = useState<'overview' | 'surfaces' | 'psd28' | 'scorecard'>('surfaces');
   const [currentSurfaceIndex, setCurrentSurfaceIndex] = useState<number>(0);
-  const surfaces = [freshmartSurface, hdbCalculatorSurface, mySgHousingSurface];
+  const surfaces = [hdbCalculatorSurface, mySgHousingSurface];
   const currentSurface = surfaces[currentSurfaceIndex];
 
   // Active point selected on the active surface
@@ -110,15 +108,6 @@ export default function App() {
             
             {/* Left Column: Interactive Mock Screen with Overlay Click Badges (5 cols) */}
             <div className="lg:col-span-5 flex justify-center">
-              {currentSurface.mockType === 'freshmart' && (
-                <MockScreenFreshMart
-                  auditPoints={currentSurface.auditPoints}
-                  selectedPointId={selectedPointId}
-                  onSelectPoint={(p) => setSelectedPointId(p.id)}
-                  showClickPoints={showClickPoints}
-                />
-              )}
-
               {currentSurface.mockType === 'hdb_calculator' && (
                 <MockScreenHDBCalculator
                   auditPoints={currentSurface.auditPoints}

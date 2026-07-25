@@ -107,7 +107,7 @@ export const OverviewHomeView: React.FC<OverviewHomeViewProps> = ({
             <span className="text-xs font-mono uppercase text-sky-400 font-bold tracking-wider">
               INTERACTIVE SURFACES INCLUDED
             </span>
-            <h3 className="text-xl font-bold text-white mt-1">3 Teardown Surfaces Ready to Present</h3>
+            <h3 className="text-xl font-bold text-white mt-1">2 Teardown Surfaces Ready to Present</h3>
             <p className="text-xs text-slate-300 mt-2 leading-relaxed">
               Clickable circle badges anchored directly onto real interactive UI mockups:
             </p>
@@ -116,21 +116,8 @@ export const OverviewHomeView: React.FC<OverviewHomeViewProps> = ({
           <div className="space-y-3">
             <div className="bg-[#0b0f19] p-3.5 rounded-xl border border-slate-800/80 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-rose-950 text-rose-400 flex items-center justify-center font-bold text-xs border border-rose-800">
-                  #1
-                </div>
-                <div>
-                  <h5 className="text-xs font-bold text-white">FreshMart Self-Checkout</h5>
-                  <p className="text-[10px] text-slate-400 font-mono">Retail Nudge & System 1 Kahneman</p>
-                </div>
-              </div>
-              <span className="text-xs font-mono text-rose-400 font-bold">6 Points</span>
-            </div>
-
-            <div className="bg-[#0b0f19] p-3.5 rounded-xl border border-slate-800/80 flex items-center justify-between">
-              <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-lg bg-sky-950 text-sky-400 flex items-center justify-center font-bold text-xs border border-sky-800">
-                  #2
+                  #1
                 </div>
                 <div>
                   <h5 className="text-xs font-bold text-white">Singles HDB Calculator</h5>
@@ -143,7 +130,7 @@ export const OverviewHomeView: React.FC<OverviewHomeViewProps> = ({
             <div className="bg-[#0b0f19] p-3.5 rounded-xl border border-slate-800/80 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-lg bg-amber-950 text-amber-400 flex items-center justify-center font-bold text-xs border border-amber-800">
-                  #3
+                  #2
                 </div>
                 <div>
                   <h5 className="text-xs font-bold text-white">MySGHousing Commercial Portal</h5>
@@ -158,7 +145,7 @@ export const OverviewHomeView: React.FC<OverviewHomeViewProps> = ({
             onClick={onStartLecture}
             className="w-full bg-[#1c2742] hover:bg-[#253457] text-slate-200 py-3 rounded-xl font-bold text-xs border border-slate-700 transition flex items-center justify-center gap-2"
           >
-            <span>Open Surface #1 (FreshMart)</span>
+            <span>Open Surface #1 (Singles HDB Calculator)</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
