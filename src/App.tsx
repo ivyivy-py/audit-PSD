@@ -74,7 +74,7 @@ export default function App() {
   }, [currentSurface, selectedPointId, currentSurfaceIndex, surfaces.length]);
 
   return (
-    <div className="min-h-screen bg-[#0b0f19] text-slate-100 flex flex-col justify-between selection:bg-sky-500 selection:text-slate-950 font-sans">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col justify-between selection:bg-sky-500 selection:text-white font-sans">
       
       {/* Top Header Navbar */}
       <Header

@@ -28,25 +28,25 @@ export const PSD28MatrixView: React.FC = () => {
   });
 
   return (
-    <div className="space-y-6 font-sans">
+    <div className="space-y-6 font-sans text-slate-800">
       
       {/* Header Banner */}
-      <div className="bg-[#131b2e] border border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm relative overflow-hidden">
         <div className="max-w-3xl space-y-2 relative z-10">
-          <span className="text-xs font-mono tracking-widest text-sky-400 font-bold uppercase bg-sky-950/80 border border-sky-800 px-2.5 py-1 rounded-md">
+          <span className="text-xs font-mono tracking-widest text-sky-700 font-bold uppercase bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-md">
             OINAS-KUKKONEN & HARJUMAA (2009) FRAMEWORK
           </span>
-          <h2 className="text-2xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl font-bold text-slate-900 tracking-tight">
             28 Persuasive System Design (PSD) Principles Audit
           </h2>
-          <p className="text-xs text-slate-300 leading-relaxed">
+          <p className="text-xs text-slate-600 leading-relaxed">
             Comprehensive evaluation of the Singles HDB Housing Calculator across the 4 core dimensions of Persuasive Technology: Primary Task Support, Dialogue Support, System Credibility, and Social Support.
           </p>
         </div>
       </div>
 
       {/* Filter Controls */}
-      <div className="bg-[#131b2e] border border-slate-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
         
         {/* Category Tabs */}
         <div className="flex items-center gap-1.5 flex-wrap">
@@ -56,8 +56,8 @@ export const PSD28MatrixView: React.FC = () => {
               onClick={() => setSelectedCategory(cat)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
                 selectedCategory === cat
-                  ? 'bg-sky-500 text-slate-950 font-bold shadow-md shadow-sky-950'
-                  : 'bg-[#0b0f19] text-slate-400 hover:text-slate-200'
+                  ? 'bg-sky-600 text-white font-bold shadow-sm'
+                  : 'bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200'
               }`}
             >
               {cat === 'All' ? 'All 28 Principles' : cat.replace(' Principles', '')}
@@ -71,7 +71,7 @@ export const PSD28MatrixView: React.FC = () => {
           <select
             value={selectedRating}
             onChange={(e) => setSelectedRating(e.target.value)}
-            className="bg-[#0b0f19] border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-sky-400"
+            className="bg-slate-50 border border-slate-200 text-slate-800 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-sky-500"
           >
             <option value="All">All Ratings</option>
             <option value="HIGH">High Rating</option>
@@ -81,13 +81,13 @@ export const PSD28MatrixView: React.FC = () => {
 
           {/* Search input */}
           <div className="relative w-48">
-            <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Filter principles..."
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
-              className="w-full bg-[#0b0f19] border border-slate-700 rounded-lg pl-8 pr-2.5 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-400"
+              className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-8 pr-2.5 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-sky-500"
             />
           </div>
         </div>
@@ -100,22 +100,22 @@ export const PSD28MatrixView: React.FC = () => {
           <div
             key={item.number}
             onClick={() => setActiveModalPrinciple(item)}
-            className="bg-[#131b2e] border border-slate-800 hover:border-sky-400/60 rounded-2xl p-4 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-xl flex flex-col justify-between space-y-3 group"
+            className="bg-white border border-slate-200 hover:border-sky-500 rounded-2xl p-4 cursor-pointer transition-all hover:scale-[1.01] hover:shadow-md flex flex-col justify-between space-y-3 group shadow-xs"
           >
             <div>
               {/* Header: Number Badge & Rating */}
               <div className="flex items-center justify-between mb-2">
-                <span className="w-7 h-7 rounded-lg bg-[#0b0f19] text-sky-400 font-mono font-bold text-xs flex items-center justify-center border border-slate-700 group-hover:bg-sky-500 group-hover:text-slate-950 transition">
+                <span className="w-7 h-7 rounded-lg bg-slate-100 text-sky-700 font-mono font-bold text-xs flex items-center justify-center border border-slate-200 group-hover:bg-sky-600 group-hover:text-white transition">
                   #{item.number}
                 </span>
 
                 <span
                   className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded uppercase border ${
                     item.rating === 'HIGH'
-                      ? 'bg-emerald-950 text-emerald-300 border-emerald-800'
+                      ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                       : item.rating === 'MED'
-                      ? 'bg-amber-950 text-amber-300 border-amber-800'
-                      : 'bg-rose-950 text-rose-300 border-rose-800'
+                      ? 'bg-amber-50 text-amber-800 border-amber-200'
+                      : 'bg-rose-50 text-rose-800 border-rose-200'
                   }`}
                 >
                   {item.rating} ({item.score})
@@ -123,23 +123,23 @@ export const PSD28MatrixView: React.FC = () => {
               </div>
 
               {/* Title & Category */}
-              <h3 className="text-sm font-bold text-white group-hover:text-sky-300 transition">
+              <h3 className="text-sm font-bold text-slate-900 group-hover:text-sky-700 transition">
                 {item.name}
               </h3>
-              <p className="text-[10px] font-mono text-slate-400 mt-0.5">
+              <p className="text-[10px] font-mono text-slate-500 mt-0.5">
                 {item.category.replace(' Principles', '')}
               </p>
 
               {/* Description */}
-              <p className="text-xs text-slate-300 mt-2 line-clamp-3 leading-relaxed">
+              <p className="text-xs text-slate-600 mt-2 line-clamp-3 leading-relaxed">
                 {item.description}
               </p>
             </div>
 
             {/* Evidence Footer */}
-            <div className="bg-[#0b0f19] p-2.5 rounded-xl border border-slate-800 text-[11px]">
-              <span className="text-[9px] font-mono uppercase text-slate-500 block mb-0.5">ON SCREEN EVIDENCE</span>
-              <span className="text-slate-300 font-mono line-clamp-1">{item.evidenceOnScreen}</span>
+            <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-[11px]">
+              <span className="text-[9px] font-mono uppercase text-slate-400 block mb-0.5">ON SCREEN EVIDENCE</span>
+              <span className="text-slate-700 font-mono line-clamp-1">{item.evidenceOnScreen}</span>
             </div>
           </div>
         ))}
@@ -147,62 +147,62 @@ export const PSD28MatrixView: React.FC = () => {
 
       {/* MODAL DETAILED VIEW FOR SELECTED PRINCIPLE */}
       {activeModalPrinciple && (
-        <div className="fixed inset-0 bg-[#0b0f19]/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#131b2e] border border-slate-700 rounded-2xl max-w-xl w-full p-6 space-y-5 shadow-2xl relative font-sans text-slate-100">
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl max-w-xl w-full p-6 space-y-5 shadow-2xl relative font-sans text-slate-800">
             
             <button
               onClick={() => setActiveModalPrinciple(null)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-white bg-[#0b0f19] p-1.5 rounded-lg text-xs"
+              className="absolute top-4 right-4 text-slate-500 hover:text-slate-900 bg-slate-100 p-1.5 rounded-lg text-xs border border-slate-200"
             >
               ✕ Close
             </button>
 
             {/* Modal Header */}
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-sky-500 text-slate-950 font-mono font-extrabold text-sm flex items-center justify-center shrink-0 shadow-lg">
+              <div className="w-10 h-10 rounded-xl bg-sky-600 text-white font-mono font-extrabold text-sm flex items-center justify-center shrink-0 shadow-md">
                 #{activeModalPrinciple.number}
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="text-xl font-bold text-white">{activeModalPrinciple.name}</h3>
+                  <h3 className="text-xl font-bold text-slate-900">{activeModalPrinciple.name}</h3>
                   <span
                     className={`text-xs font-mono font-bold px-2.5 py-0.5 rounded border ${
                       activeModalPrinciple.rating === 'HIGH'
-                        ? 'bg-emerald-950 text-emerald-300 border-emerald-800'
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                         : activeModalPrinciple.rating === 'MED'
-                        ? 'bg-amber-950 text-amber-300 border-amber-800'
-                        : 'bg-rose-950 text-rose-300 border-rose-800'
+                        ? 'bg-amber-50 text-amber-800 border-amber-200'
+                        : 'bg-rose-50 text-rose-800 border-rose-200'
                     }`}
                   >
                     {activeModalPrinciple.rating} ({activeModalPrinciple.score})
                   </span>
                 </div>
-                <p className="text-xs font-mono text-sky-400 mt-1">{activeModalPrinciple.category}</p>
+                <p className="text-xs font-mono text-sky-700 mt-1">{activeModalPrinciple.category}</p>
               </div>
             </div>
 
-            <div className="border-t border-slate-800" />
+            <div className="border-t border-slate-200" />
 
             {/* Description */}
             <div className="space-y-1">
-              <span className="text-xs font-mono uppercase text-slate-400 font-bold block">DESCRIPTION & AUDIT FINDINGS</span>
-              <p className="text-xs text-slate-200 leading-relaxed bg-[#0b0f19] p-3 rounded-xl border border-slate-800">
+              <span className="text-xs font-mono uppercase text-slate-500 font-bold block">DESCRIPTION & AUDIT FINDINGS</span>
+              <p className="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-200">
                 {activeModalPrinciple.description}
               </p>
             </div>
 
             {/* On Screen Evidence */}
             <div className="space-y-1">
-              <span className="text-xs font-mono uppercase text-slate-400 font-bold block">ON SCREEN EVIDENCE</span>
-              <p className="text-xs font-mono text-emerald-300 bg-emerald-950/40 p-3 rounded-xl border border-emerald-900/60">
+              <span className="text-xs font-mono uppercase text-slate-500 font-bold block">ON SCREEN EVIDENCE</span>
+              <p className="text-xs font-mono text-emerald-900 bg-emerald-50 p-3 rounded-xl border border-emerald-200">
                 {activeModalPrinciple.evidenceOnScreen}
               </p>
             </div>
 
             {/* Strategic Opportunity */}
             <div className="space-y-1">
-              <span className="text-xs font-mono uppercase text-slate-400 font-bold block">STRATEGIC OPTIMIZATION OPPORTUNITY</span>
-              <p className="text-xs text-amber-300 bg-amber-950/30 p-3 rounded-xl border border-amber-900/40 leading-relaxed">
+              <span className="text-xs font-mono uppercase text-slate-500 font-bold block">STRATEGIC OPTIMIZATION OPPORTUNITY</span>
+              <p className="text-xs text-amber-900 bg-amber-50 p-3 rounded-xl border border-amber-200 leading-relaxed">
                 {activeModalPrinciple.opportunity}
               </p>
             </div>
