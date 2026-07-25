@@ -1,0 +1,6 @@
+{
+  "name": "Persuasive UX & PSD Teardown",
+  "description": "An interactive lecture presentation app for comparative UX analysis and 28 PSD audit principles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
